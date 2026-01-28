@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bathula Sai Krishna | Frontend Portfolio</title>
   <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
 </head>
 <body>
 
@@ -17,6 +17,7 @@
     <a href="#projects">Projects</a>
     <a href="#certifications">Certifications</a>
     <a href="#contact">Contact</a>
+    <button id="theme-toggle" aria-label="Toggle Theme">🌙</button>
   </nav>
 </header>
 
@@ -25,18 +26,19 @@
     <h2>Hi, I'm <span>Bathula Sai Krishna</span></h2>
     <p>Frontend Developer Intern aspirant passionate about building clean, responsive, and interactive web interfaces.</p>
     <p><strong>Quick Facts:</strong> Java | DSA | Web Development</p>
-    <a href="https://drive.google.com/file/d/1aoWMFLDCy-mzPBF3FoG_aXr_cRRO2Lk0/view?usp=sharing" class="btn">View My Work</a>
+    <a href="https://drive.google.com/file/d/1aoWMFLDCy-mzPBF3FoG_aXr_cRRO2Lk0/view?usp=drive_link" class="btn">View My Work</a>
   </div>
-  <div class="avatar">
-    <span>K</span>
+
+  <!-- Profile Photo -->
+  <div class="profile-photo">
+    <img src="saikrishna.jpeg" alt="Bathula Sai Krishna">
   </div>
 </section>
 
 <section id="about">
   <h3 class="section-title">About Me</h3>
   <p>
-    I am a Computer Science Engineering student at G Pullaiah College of Engineering and Technology.
-    I enjoy building frontend projects and improving my UI/UX skills using HTML, CSS, and JavaScript.
+    I am a Computer Science Engineering student at G Pullaiah College of Engineering and Technology with a strong interest in frontend development. I enjoy building responsive and user-friendly web interfaces and continuously improving my UI/UX skills using HTML, CSS, and JavaScript. I am motivated to learn new technologies and apply my knowledge through real-world projects.
   </p>
 </section>
 
@@ -57,15 +59,24 @@
   <div class="projects">
     <div class="card">
       <h4><a href="https://drive.google.com/drive/folders/1cAv0J9z6_nNBEX0OV1yGylucbl3CjRYc">Grocery Website</a></h4>
-      <p>Advertisement website showcasing offers and categories using HTML, CSS, and JavaScript.</p>
+      <p>• Built a grocery advertisement website to display product offers, discounts, and seasonal promotions.<br>
+• Designed a clean front-end layout for showcasing categories, featured products, and store highlights.<br>
+• Improved understanding of HTML, CSS, and JavaScript for creating practical, customer-oriented websites.</p>
     </div>
     <div class="card">
       <h4><a href="https://drive.google.com/drive/folders/1EmD2DtxCeby1TcYZdZRF3rkRg0OJTaGw">Calculator App</a></h4>
-      <p>Interactive calculator with real-time arithmetic operations.</p>
+      <p>• Developed a functional web-based calculator to perform basic arithmetic operations.<br>
+• Implemented a clear and interactive UI with buttons and display panel using HTML, CSS, and JavaScript.<br>
+• Ensured error handling for invalid inputs and smooth user interaction.<br>
+• Applied JavaScript event handling and DOM manipulation for real-time calculations.</p>
     </div>
     <div class="card">
-      <h4><a href="https://elaborate-lolly-068b7b.netlify.app/">Barber Shop Website</a></h4>
-      <p>Responsive website built using AI-assisted web development tools.</p>
+      <h4><a href="https://elaborate-lolly-068b7b.netlify.app/" > Barber Shop Website</a></h4>
+      <p>• Developed a responsive barber shop website using an AI-based web development tool (BOLT).<br>
+• Designed an intuitive user interface with modern styling to showcase services, pricing, and contact details.<br>
+• Gained hands-on experience in combining AI-assisted web development tools with traditional web technologies
+for practical projects.
+</p>
     </div>
   </div>
 </section>
@@ -74,12 +85,12 @@
   <h3 class="section-title">Certifications</h3>
   <div class="projects">
     <div class="card">
-      <h4><a href="https://drive.google.com/file/d/166XIDyzJx8oFz_UvEcrt2rTnSpxQ720t/view"> Certification</a></h4>
+      <h4><a href="https://drive.google.com/file/d/166XIDyzJx8oFz_UvEcrt2rTnSpxQ720t/view">Java Certification</a></h4>
       <p>Issued by Code Tantra – Core Java and OOP concepts.</p>
     </div>
     <div class="card">
-      <h4><a href="https://smartinterviews.in/certificate/ef3e881d" >Structures & Algorithms</a></h4>
-      <p>Issued by Smart Interviews – Problem solving and algorithmic thinking.</p>
+      <h4><a href="https://smartinterviews.in/certificate/ef3e881d">DSA Certification</a></h4>
+      <p>Issued by Smart Interviews – Problem solving and algorithms.</p>
     </div>
   </div>
 </section>
@@ -88,11 +99,31 @@
   <h3 class="section-title">Contact</h3>
   <p>Email: saikrishnabathula53@gmail.com</p>
   <p>Phone: 9391157445</p>
+  <p><a href="https://github.com/BathulaKrishna53">GitHub</a></p>
+  <p><a href="https://www.linkedin.com/in/bathula-sai-krishna-3838a1259/">LinkedIn</a></p>
 </section>
 
 <footer>
   <p>© 2026 Bathula Sai Krishna | Frontend Portfolio</p>
 </footer>
 
+
+<script>
+  const toggleBtn = document.getElementById("theme-toggle");
+  const body = document.body;
+
+ 
+  if (localStorage.getItem("theme") === "light") {
+    body.classList.add("light");
+    toggleBtn.textContent = "🌞";
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    body.classList.toggle("light");
+    const isLight = body.classList.contains("light");
+    toggleBtn.textContent = isLight ? "🌞" : "🌙";
+    localStorage.setItem("theme", isLight ? "light" : "dark");
+  });
+</script>
 </body>
 </html>
